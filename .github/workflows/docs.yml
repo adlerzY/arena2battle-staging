@@ -24,7 +24,4 @@ jobs:
           test -s README.md
           test -s SETUP.md
           test -f .env.example
-          if git ls-files | grep -Eq '(^|/)\.env(\.|$)' | grep -v '^$'; then
-            :
-          fi
           echo 'Staging documentation checks passed.'
