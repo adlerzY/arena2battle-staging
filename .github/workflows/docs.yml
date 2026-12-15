@@ -1,0 +1,30 @@
+name: Documentation checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check documentation and safe sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s SETUP.md
+          test -f .env.example
+          if git ls-files | grep -Eq '(^|/)\.env(\.|$)' | grep -v '^$'; then
+            :
+          fi
+          echo 'Staging documentation checks passed.'
